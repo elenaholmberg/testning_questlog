@@ -1,0 +1,147 @@
+@use './variables.scss' as *;
+
+.game-details-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  text-decoration: none;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.game-details-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-details-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.game-details-page img {
+  display: block;
+  width: 50%;
+  max-width: 100%;
+  height: auto;
+}
+
+.game-details-page .value {
+  color: $dark;
+}
+
+.button-container > a {
+  display: inline-block;
+  padding: 0;
+}
+
+.game-details-page h4 {
+  color: $blue;
+  margin: 0.5rem 0;
+  padding: 1rem 0 0;
+}
+
+.game-details-page .subtitle {
+  color: $green;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+.game-details-page h1 {
+  font-size: clamp(1.8rem, 3vw, 4rem);
+}
+
+.button-container {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+}
+
+.button-container > a,
+.button-container > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.button-container img {
+  width: 60%;
+  max-width: none;
+  height: auto;
+}
+
+.button-container {
+  .edit-star {
+    transition: transform 0.2s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+//tablet
+
+@media (min-width: 500px) {
+  .game-details-page h1 {
+    font-size: 2.5rem;
+  }
+}
+@media (min-width: 768px) {
+  .game-details-container {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 2rem;
+  }
+
+  .game-details-page img {
+    display: block;
+    width: 80%;
+    max-width: 100%;
+    height: auto;
+  }
+
+  .game-details-info {
+    margin-top: 15rem;
+    margin-right: 5rem;
+  }
+
+  .game-details-page h1 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .game-details-page h1 {
+    font-size: 3rem;
+    width: 600px;
+    height: auoto;
+  }
+
+  .game-details-info {
+    margin-top: 18rem;
+    margin-right: 5rem;
+  }
+
+  .game-details-info p {
+    font-size: 2.5rem;
+  }
+
+  .game-details-info span {
+    font-size: 2.5rem;
+  }
+}

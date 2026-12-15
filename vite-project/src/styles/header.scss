@@ -1,0 +1,37 @@
+@use './variables' as *;
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 60px;
+  background-color: $dark;
+  color: $cream;
+}
+
+.header a {
+  color: $cream;
+  text-decoration: none;
+  margin-right: $spacing-medium;
+}
+
+.logo {
+  width: 50px;
+  height: 50px;
+  margin-left: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .header {
+    height: 100px;
+  }
+
+  .logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  .nav-links a {
+    font-size: 2.5rem;
+  }
+}

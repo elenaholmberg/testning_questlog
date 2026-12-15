@@ -1,0 +1,124 @@
+@use './variables.scss' as *;
+
+//mobile first design
+
+.games-page {
+  margin: 20px;
+}
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.games-page h1 {
+  margin-bottom: 0;
+}
+
+h3 {
+  color: $green;
+  margin: 0;
+  padding-bottom: 2rem;
+}
+
+.status-filter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left;
+  width: 100%;
+  margin-bottom: 2rem;
+
+  button {
+    padding: 0;
+    margin: 0;
+    flex: 0 0 60px;
+    min-width: 0;
+    max-width: 120px;
+  }
+}
+
+.mario-button {
+  width: 50px;
+  height: 50px;
+}
+
+@media (min-width: 480px) {
+  .games-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .status-filter button {
+    flex: 1 1 80px;
+    max-width: calc(538px / 5);
+  }
+
+  .status-filter .mario-button {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (min-width: 768px) {
+  .games-page {
+    margin: 40px;
+  }
+
+  .games-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .games-text-flexer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+  }
+
+  .games-description-box {
+    width: 60%;
+  }
+
+  .games-subtitle-box h3 {
+    font-size: 2.5rem;
+    transform: rotate(-25deg);
+    transform-origin: center;
+    animation: subtitle-pulse 1.8s ease-in-out infinite;
+  }
+
+  .games-subtitle-box {
+    margin-right: 6rem;
+  }
+  .games-page h2 {
+    font-size: 1.5rem;
+  }
+
+  .games-page h3 {
+    font-size: 2.5rem;
+  }
+
+  .games-description-box {
+    width: 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .games-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .games-description-box {
+    padding-bottom: 2rem;
+  }
+}
+
+@keyframes subtitle-pulse {
+  0%,
+  100% {
+    transform: rotate(-25deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(-25deg) scale(1.08);
+  }
+}
