@@ -1,85 +1,105 @@
+# Questlog – E2E Testing
 
-# Questlog 🎮
+## Om projektet
 
-A personal Super Mario game backlog where you can keep track of the games you want to play, are currently playing, have completed, or decided to drop.
+Questlog är en webbapplikation byggd med React och TypeScript där
+användaren kan samla, kategorisera och betygsätta sina spel.
 
-Questlog makes it easy to organize your gaming library, rate your games, add personal notes, and keep track of your gaming journey.
+Syftet med den här uppgiften är att kvalitetssäkra applikationen
+med hjälp av automatiserade End-to-end-tester.
 
-## Features
-
-- View all games in your collection
-- Add new games
-- Edit existing games
-- Delete games
-- View individual game details
-- Filter games by status
-- Rate games and add personal notes
-- Loading indicators and error handling
-- Responsive design
-
-## Tech Stack
+## Verktyg
 
 - React
 - TypeScript
 - Vite
-- SCSS
-- React Router
-- REST API
+- Cypress
+- ESLint
+- Prettier
+- ChatGPT
 
-## Getting Started
+## Installation
 
-### Prerequisites
+Installera projektets beroenden:
 
-Make sure you have Node.js and npm installed.
+```bash
+npm install
+```
 
-### Installation
+Starta applikationen:
 
-1. Clone the repository:
+```bash
+npm run dev
+```
 
-   ```bash
-   git clone [(https://github.com/elenaholmberg/games/)]
-   ```
+Starta Cypress i en separat terminal:
 
-2. Navigate to the project folder:
+```bash
+npm run cypress
+```
 
-   ```bash
-   vite-project
-   ```
+## E2E-tester
 
-3. Install dependencies:
+Jag har skrivit fem tester som täcker flera användarflöden.
 
-   ```bash
-   npm install
-   ```
+1. Kontrollera att spel visas på startsidan.
+2. Kontrollera att filtrering på Completed fungerar.
+3. Kontrollera att All återställer filtreringen.
+4. Kontrollera att rätt detaljsida öppnas när man klickar på ett spel.
+5. Kontrollera att det inte går att lägga till ett spel utan titel.
 
-4. Start the development server:
+Det femte testet är ett negativt testfall eftersom det kontrollerar
+hur applikationen hanterar en felaktig inmatning.
 
-   ```bash
-   npm run dev
-   ```
+## Kvalitetssäkring
 
-5. Open the local URL provided by Vite in your browser.
+### ESLint
 
-## API
+Jag har använt ESLint för att upptäcka potentiella fel i koden.
+När jag körde ESLint hittade jag åtta fel som handlade om
+oanvända variabler, bland annat caughtError i flera catch-block.
 
-Questlog uses a REST API to store and manage game data.
+Jag valde ESLint eftersom det hjälper mig att upptäcka problem
+som jag själv lätt kan missa.
 
-**API handle:** `elena`
+### Prettier
 
-**API endpoint:**
+Jag använder Prettier för att hålla en konsekvent kodstil genom
+hela projektet. Det gör koden mer lättläst och underlättar
+samarbetet med andra utvecklare.
 
-`https://questlog-api.vercel.app/api/elena/games`
+## Användning av AI
 
-## Live Demo
+Jag har använt ChatGPT som stöd för att skriva E2E-tester,
+förstå Cypress-kommandon och felsöka tester som misslyckats.
 
-[(https://games-vert-three.vercel.app/)]
+AI fungerade bra för att ge förslag på hur testerna kunde
+byggas upp och förklara vad de olika delarna av koden gjorde.
 
-## Grading Goal
+Jag behövde däremot granska och anpassa koden till mitt eget
+projekt.
 
-**VG**
+### Steg 6
 
-My goal is to achieve VG by implementing the required functionality and focusing on code structure, reusable components, TypeScript, error handling, and a responsive user experience.
+### Test 2- Filtrering av spel
 
----
+I det första förslaget på filtreringstestet började Cypress
+kontrollera spelkorten innan React hade hunnit uppdatera sidan
+med informationen från API:et.
 
+Jag behövde därför komplettera testet med cy.intercept() och
+cy.wait() för att invänta API-svaret och ändra hur spelkorten
+kontrollerades.
 
+## Reflektion
+
+Jag tycker att AI har varit ett väldigt bra hjälpmedel,
+framför allt för att förstå hur tester byggs upp och för att
+felsöka när något inte fungerar.
+
+Jag har samtidigt lärt mig att jag behöver förstå vad koden
+gör och själv kontrollera att den testar rätt saker.
+
+Jag har också fått en bättre förståelse för hur viktigt det
+är att ta hänsyn till att data hämtas asynkront från ett API
+när man skriver automatiserade tester.
