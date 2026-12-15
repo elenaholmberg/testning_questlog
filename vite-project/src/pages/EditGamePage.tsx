@@ -24,7 +24,7 @@ function EditGamePage() {
         setStatus(data.status);
         setRating(data.rating ?? '');
         setNotes(data.notes ?? '');
-      } catch (caughtError) {
+      } catch {
         setError('Could not load this game. Please try again.');
       }
     };
@@ -50,7 +50,7 @@ function EditGamePage() {
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       navigate('/');
-    } catch (caughtError) {
+    } catch {
       setError('Could not save changes. Please try again.');
       setIsSaving(false);
     }

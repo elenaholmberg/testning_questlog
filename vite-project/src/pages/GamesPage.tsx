@@ -21,7 +21,7 @@ function GamesPage() {
       try {
         const data = await fetchGames(selectedStatus);
         setGames(data);
-      } catch (caughtError) {
+      } catch {
         setError('Could not load games. Please try again.');
       } finally {
         setIsLoading(false);

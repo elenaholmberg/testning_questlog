@@ -33,7 +33,7 @@ function AddGamePage() {
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       navigate('/');
-    } catch (caughtError) {
+    } catch {
       setError('Could not add game. Please try again.');
       setIsSaving(false);
     }

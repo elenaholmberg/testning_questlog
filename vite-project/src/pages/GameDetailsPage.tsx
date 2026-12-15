@@ -23,7 +23,7 @@ function GameDetailsPage() {
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       navigate('/');
-    } catch (caughtError) {
+    } catch {
       setError('Could not delete this game. Please try again.');
       setIsDeleting(false);
     }
@@ -36,7 +36,7 @@ function GameDetailsPage() {
       try {
         const data = await fetchGameById(gameId);
         setGameData(data);
-      } catch (caughtError) {
+      } catch {
         setError('Could not load this game. Please try again.');
       }
     };
