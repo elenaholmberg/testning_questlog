@@ -8,4 +8,9 @@ describe('Questlog', () => {
     cy.get('.games-grid').should('be.visible');
     cy.get('.games-grid').children().should('have.length.greaterThan', 0);
   });
+
+  it('should activate the completed filter', () => {
+    cy.get('img[alt="completed.png"]').click();
+    cy.get('img[alt="completed.png"]').parent().should('have.class', 'active');
+  });
 });
