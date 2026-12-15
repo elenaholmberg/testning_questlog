@@ -51,4 +51,23 @@ describe('Questlog', () => {
       cy.get('.game-card-link').should('have.length', totalGames);
     });
   });
+
+  // Test 4 – Öppna ett spels detaljsida
+  it('should open the correct game details page', () => {
+    cy.intercept('GET', '**/api/elena/games/*').as('getGame');
+
+    cy.get('.game-card-link')
+      .first()
+      .find('h4')
+      .invoke('text')
+      .then((gameTitle) => {
+        cy.get('.game-card-link').first().click();
+
+        cy.wait('@getGame');
+
+        cy.url().should('include', '/games/');
+
+        cy.get('.game-details-page h1').should('have.text', gameTitle);
+      });
+  });
 });
