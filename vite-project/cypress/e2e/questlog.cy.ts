@@ -12,17 +12,43 @@ describe('Questlog', () => {
 
   // Test 2 – Kontrollera filtrering på Completed
   it('should only display completed games', () => {
-    cy.get('img[alt="completed.png"]').click();
-
-    cy.get('img[alt="completed.png"]').parent().should('have.class', 'active');
+    cy.intercept('GET', '**/games?status=completed').as('getCompleted');
 
     cy.get('.game-card-link').should('have.length.greaterThan', 0);
 
-    cy.get('.game-card-link').each(($game) => {
-      cy.wrap($game)
-        .contains('p', 'Status:')
-        .find('.value')
-        .should('have.text', 'completed');
+    cy.get('img[alt="completed.png"]').click();
+
+    cy.wait('@getCompleted');
+
+    cy.get('img[alt="completed.png"]').parent().should('have.class', 'active');
+
+    cy.get('.game-card-link').should(($games) => {
+      expect($games.length).to.be.greaterThan(0);
+
+      $games.each((index, game) => {
+        const status = Cypress.$(game)
+          .find('p:contains("Status:") .value')
+          .text();
+
+        expect(status).to.equal('completed');
+      });
+    });
+  });
+
+  // Test 3 – Återställ filtreringen
+  it('should display all games after resetting the filter', () => {
+    cy.get('.game-card-link').then(($games) => {
+      const totalGames = $games.length;
+
+      cy.get('img[alt="completed.png"]').click();
+
+      cy.get('.game-card-link').should('have.length.lessThan', totalGames);
+
+      cy.get('img[alt="mario-button"]').click();
+
+      cy.get('img[alt="mario-button"]').parent().should('have.class', 'active');
+
+      cy.get('.game-card-link').should('have.length', totalGames);
     });
   });
 });
