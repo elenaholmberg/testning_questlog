@@ -19,7 +19,8 @@ function GameCard({ gameData }: GameCardProps) {
         Status: <span className="value">{gameData.status}</span>
       </p>
       <p className="subtitle">
-        Rating: <span className="value">{gameData.rating ?? 'Not rated'}</span> ⭐
+        Rating: <span className="value">{gameData.rating ?? 'Not rated'}</span>{' '}
+        ⭐
       </p>
       <p className="subtitle">
         Notes: <span className="value">{gameData.notes}</span>
