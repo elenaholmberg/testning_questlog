@@ -70,4 +70,19 @@ describe('Questlog', () => {
         cy.get('.game-details-page h1').should('have.text', gameTitle);
       });
   });
+
+  // Test 5 – Förhindra att ett spel sparas utan titel
+  it('should prevent adding a game without a title', () => {
+    cy.visit('http://localhost:5173/add-game');
+
+    cy.get('#platform').type('Nintendo Switch');
+
+    cy.get('button[type="submit"]').click();
+
+    cy.get('#title').should('have.value', '');
+
+    cy.get('#title').should('match', ':invalid');
+
+    cy.url().should('include', '/add-game');
+  });
 });
